@@ -1,377 +1,184 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NEXORA | Knowledge Without Boundaries</title>
-<meta name="description" content="Explore science, technology, psychology, history, business, space, nature and education with NEXORA.">
-
+<meta name="description" content="NEXORA — explore science, technology, psychology, history, business, space, nature and education through detailed articles.">
+<title>NEXORA — Knowledge Without Boundaries</title>
 <style>
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-}
-
-body{
-font-family:Arial,sans-serif;
-background:#f5f7fc;
-color:#172033;
-line-height:1.6;
-}
-
-header{
-background:#101a35;
-color:white;
-padding:20px 7%;
-display:flex;
-justify-content:space-between;
-align-items:center;
-flex-wrap:wrap;
-gap:15px;
-}
-
-.logo{
-font-size:27px;
-font-weight:800;
-letter-spacing:2px;
-}
-
-.logo span{
-color:#8c83ff;
-}
-
-nav a{
-color:white;
-text-decoration:none;
-margin-left:20px;
-font-size:14px;
-}
-
-.hero{
-background:linear-gradient(135deg,#101a35,#343c78);
-color:white;
-text-align:center;
-padding:85px 20px;
-}
-
-.hero h1{
-font-size:clamp(35px,7vw,58px);
-margin-bottom:12px;
-}
-
-.hero h1 span{
-color:#a69eff;
-}
-
-.hero p{
-color:#d6dcf2;
-font-size:17px;
-margin-bottom:28px;
-}
-
-.search{
-width:min(100%,520px);
-padding:15px 18px;
-border:0;
-border-radius:9px;
-font-size:16px;
-outline:none;
-}
-
-main{
-max-width:1150px;
-margin:auto;
-padding:45px 20px;
-}
-
-.section-heading{
-font-size:27px;
-margin-bottom:22px;
-}
-
-.categories{
-display:flex;
-gap:10px;
-flex-wrap:wrap;
-margin-bottom:30px;
-}
-
-.chip{
-border:1px solid #dce1ed;
-background:white;
-padding:10px 17px;
-border-radius:25px;
-cursor:pointer;
-color:#273451;
-}
-
-.chip.active{
-background:#5149c9;
-color:white;
-border-color:#5149c9;
-}
-
-.articles{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
-gap:22px;
-}
-
-.card{
-background:white;
-border-radius:14px;
-overflow:hidden;
-border:1px solid #e8ebf2;
-transition:transform .2s,box-shadow .2s;
-}
-
-.card:hover{
-transform:translateY(-4px);
-box-shadow:0 10px 28px #17203314;
-}
-
-.picture{
-height:125px;
-background:linear-gradient(135deg,#e6e9ff,#f1efff);
-display:flex;
-align-items:center;
-justify-content:center;
-font-size:55px;
-}
-
-.content{
-padding:20px;
-}
-
-.tag{
-color:#6258d5;
-font-size:12px;
-font-weight:bold;
-text-transform:uppercase;
-letter-spacing:1px;
-}
-
-.card h3{
-font-size:19px;
-margin:8px 0;
-}
-
-.card p{
-color:#697386;
-font-size:14px;
-}
-
-.read-link{
-display:inline-block;
-margin-top:15px;
-color:#5149c9;
-font-weight:bold;
-font-size:13px;
-text-decoration:none;
-}
-
-.read-link:hover{
-text-decoration:underline;
-}
-
-.empty{
-grid-column:1/-1;
-text-align:center;
-padding:30px;
-color:#697386;
-}
-
-.about{
-margin-top:65px;
-padding:35px;
-background:white;
-border-radius:14px;
-border:1px solid #e8ebf2;
-}
-
-.about h2{
-margin-bottom:12px;
-}
-
-.about p{
-color:#697386;
-}
-
-footer{
-background:#101a35;
-color:#d6dcf2;
-text-align:center;
-padding:30px 15px;
-margin-top:40px;
-font-size:13px;
-}
-
-footer strong{
-color:white;
-}
-
-@media(max-width:600px){
-header{
-padding:18px 5%;
-}
-nav a{
-margin-left:10px;
-}
-.hero{
-padding:65px 18px;
-}
-main{
-padding:35px 16px;
-}
-.about{
-padding:24px;
-}
-}
+:root{--navy:#101a35;--purple:#6258d5;--ink:#172033;--muted:#687386;--paper:#f5f7fc;--line:#e6eaf2}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,Arial,sans-serif;line-height:1.7}
+header{background:var(--navy);color:white;padding:16px max(5%,calc((100% - 1180px)/2));display:flex;align-items:center;justify-content:space-between;gap:18px;position:sticky;top:0;z-index:5}
+.logo{font-size:25px;font-weight:900;letter-spacing:2px;cursor:pointer}.logo span{color:#a69eff}
+nav{display:flex;gap:20px;flex-wrap:wrap}nav a{color:#e7eaff;text-decoration:none;font-size:14px}nav a:hover{color:#aaa3ff}
+.hero{background:linear-gradient(130deg,#101a35,#373b7c);color:white;text-align:center;padding:72px 20px 65px}.hero h1{font-size:clamp(34px,6vw,58px);line-height:1.15;margin:0 0 14px}.hero h1 span{color:#aaa3ff}.hero p{color:#d9def3;margin:0 auto 25px;max-width:650px}
+.search{width:min(100%,570px);padding:15px 18px;border:0;border-radius:10px;font-size:16px;outline:3px solid transparent}.search:focus{outline-color:#aaa3ff}
+main{max-width:1180px;margin:auto;padding:42px 20px}.section-title{font-size:27px;margin:0 0 18px}
+.categories{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 28px}.chip{border:1px solid var(--line);background:white;color:#34405a;padding:9px 15px;border-radius:25px;cursor:pointer}.chip.active,.chip:hover{background:var(--purple);border-color:var(--purple);color:white}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:20px}.card{background:white;border:1px solid var(--line);border-radius:15px;overflow:hidden;transition:.2s;display:flex;flex-direction:column}.card:hover{transform:translateY(-4px);box-shadow:0 12px 30px #17203312}.art{height:125px;background:linear-gradient(135deg,#e9eaff,#f4f1ff);display:grid;place-items:center;font-size:52px}.card-body{padding:19px;display:flex;flex-direction:column;flex:1}.tag{color:var(--purple);font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase}.card h3{font-size:19px;line-height:1.35;margin:7px 0}.card p{color:var(--muted);font-size:14px;margin:0 0 15px}.read{margin-top:auto;align-self:flex-start;border:0;background:none;padding:0;color:var(--purple);font-weight:800;cursor:pointer;font-size:13px}
+.panel{background:white;border:1px solid var(--line);border-radius:15px;padding:28px;margin-top:45px}.panel h2{margin-top:0}.muted{color:var(--muted)}
+#reader{display:none;background:white;border:1px solid var(--line);border-radius:16px;padding:clamp(20px,5vw,55px);margin:0 auto 40px;max-width:900px}
+.back{border:0;background:#efefff;color:#5148bd;padding:10px 15px;border-radius:8px;font-weight:700;cursor:pointer;margin-bottom:20px}
+.article-meta{color:var(--purple);font-weight:800;font-size:12px;letter-spacing:1px;text-transform:uppercase}.article-title{font-size:clamp(30px,5vw,43px);line-height:1.2;margin:8px 0 12px}.article-intro{font-size:18px;color:#58647a}.article-content h2{font-size:24px;margin:32px 0 8px}.article-content p{margin:12px 0;color:#344056}.article-content ul{color:#344056;padding-left:23px}.article-content li{margin:7px 0}.callout{background:#f0efff;border-left:4px solid var(--purple);padding:15px 18px;border-radius:7px;margin:22px 0;color:#30365a}
+footer{background:var(--navy);color:#d6dcf2;text-align:center;padding:30px 15px;margin-top:45px;font-size:13px}footer strong{color:white}.hidden{display:none!important}
+@media(max-width:650px){header{position:static;align-items:flex-start;flex-direction:column;padding:15px 5%}nav{gap:14px}.hero{padding:55px 18px}main{padding:32px 15px}.panel{padding:22px}}
 </style>
 </head>
-
 <body>
-
 <header>
-<div class="logo">NEXORA<span>.</span></div>
-<nav>
-<a href="#home">Home</a>
-<a href="#explore">Explore</a>
-<a href="#about">About</a>
-</nav>
+ <div class="logo" onclick="showHome()">NEXORA<span>.</span></div>
+ <nav><a href="#home" onclick="showHome()">Home</a><a href="#explore" onclick="showHome()">Explore</a><a href="#about" onclick="showHome()">About</a></nav>
 </header>
-
 <section class="hero" id="home">
-<h1>Knowledge Without <span>Boundaries.</span></h1>
-<p>Explore ideas. Understand the world. Discover something new.</p>
-<input
-class="search"
-id="search"
-type="search"
-placeholder="Search science, psychology, history..."
->
+ <h1>Knowledge Without <span>Boundaries.</span></h1>
+ <p>Explore ideas, question assumptions and understand the world through clear, detailed explanations.</p>
+ <input id="search" class="search" type="search" placeholder="Search articles or subjects..." aria-label="Search articles">
 </section>
-
-<main id="explore">
-
-<h2 class="section-heading">Explore Knowledge</h2>
-
-<div class="categories" id="categories">
-<button class="chip active" data-cat="All">All</button>
-<button class="chip" data-cat="Science">Science</button>
-<button class="chip" data-cat="Technology">Technology</button>
-<button class="chip" data-cat="Psychology">Psychology</button>
-<button class="chip" data-cat="History">History</button>
-<button class="chip" data-cat="Business">Business</button>
-<button class="chip" data-cat="Space">Space</button>
-<button class="chip" data-cat="Nature">Nature</button>
-<button class="chip" data-cat="Education">Education</button>
-</div>
-
-<div class="articles" id="articles"></div>
-
-<section class="about" id="about">
-<h2>About NEXORA</h2>
-<p>
-NEXORA is a knowledge platform built for curious minds.
-Our goal is to make learning accessible through interesting,
-clear and informative articles covering different fields.
-</p>
-</section>
-
+<main>
+ <section id="homeContent">
+  <h2 class="section-title" id="explore">Explore Knowledge</h2>
+  <div class="categories" id="categories">
+   <button class="chip active" data-cat="All">All</button>
+   <button class="chip" data-cat="Science">Science</button>
+   <button class="chip" data-cat="Technology">Technology</button>
+   <button class="chip" data-cat="Psychology">Psychology</button>
+   <button class="chip" data-cat="History">History</button>
+   <button class="chip" data-cat="Business">Business</button>
+   <button class="chip" data-cat="Space">Space</button>
+   <button class="chip" data-cat="Nature">Nature</button>
+   <button class="chip" data-cat="Education">Education</button>
+  </div>
+  <div class="grid" id="articles"></div>
+  <section class="panel" id="about"><h2>About NEXORA</h2><p class="muted">NEXORA is an independent learning project built around curiosity. It brings together accessible introductions to science, technology, psychology, history, business, space, nature and education. Our aim is to explain ideas clearly, distinguish evidence from speculation, and encourage readers to keep asking questions.</p><p class="muted"><strong>Editorial note:</strong> These articles are educational introductions. For important decisions, check specialist sources and current primary research.</p></section>
+  <section class="panel" id="contact"><h2>Contact</h2><p class="muted">For corrections, suggestions or collaboration enquiries, add your preferred contact email here before publishing: <strong>[Your contact email]</strong>.</p></section>
+  <section class="panel" id="privacy"><h2>Privacy</h2><p class="muted">This starter website does not create visitor accounts, collect payment details or intentionally store personal information. The search box filters article text in your browser. GitHub Pages may process standard technical information as part of hosting. Update this notice if you later add analytics, forms, advertising or other third-party services.</p></section>
+ </section>
+ <article id="reader">
+  <button class="back" onclick="showHome()">← Back to all articles</button>
+  <div id="articleBody"></div>
+ </article>
 </main>
-
-<footer>
-<strong>NEXORA.</strong>
-<p>Knowledge Without Boundaries.</p>
-<p>© 2026 NEXORA. All rights reserved.</p>
-</footer>
-
+<footer><strong>NEXORA.</strong><p>Knowledge Without Boundaries.</p><p>© 2026 NEXORA. Educational content for curious minds.</p></footer>
 <script>
-const articles=[
-["Science","🔬","Why is the sky blue?","Discover how sunlight and Earth's atmosphere create the blue sky.","articles/why-is-the-sky-blue.html"],
-["Technology","🤖","How does artificial intelligence work?","Explore the basic ideas behind machine learning and AI."],
-["Psychology","🧠","How does human memory work?","Understand how the brain stores and retrieves information."],
-["History","🏛️","How ancient civilizations shaped the world","Explore the legacy of early human societies."],
-["Business","📈","How do businesses create value?","Understand customers, products and markets."],
-["Space","🌌","What happens inside a black hole?","Explore one of the universe's greatest mysteries."],
-["Nature","🌿","How do forests support life?","Discover the importance of ecosystems."],
-["Education","📚","How to learn more effectively","Explore the science of learning."]
+const articles = [
+{cat:"Science",icon:"🔬",title:"Why Is the Sky Blue?",desc:"Understand how sunlight, air molecules and our eyes combine to create the familiar blue daytime sky.",intro:"The sky looks blue on a clear day because Earth's atmosphere scatters shorter wavelengths of sunlight more strongly than longer wavelengths. This process is called Rayleigh scattering.",sections:[
+["Sunlight contains many colours","Sunlight appears white, but it is a mixture of colours. Each colour has a different wavelength. Violet and blue light have shorter wavelengths, while orange and red light have longer wavelengths. When sunlight enters the atmosphere, it meets gas molecules and tiny particles."],
+["What scattering means","Scattering happens when light is redirected after interacting with matter. Air molecules are much smaller than visible-light wavelengths, so Rayleigh scattering is especially important. For particles much smaller than the wavelength, the intensity of scattered light is approximately proportional to the inverse fourth power of wavelength. In simple terms, shorter wavelengths are scattered much more strongly."],
+["Why blue rather than violet?","Violet light is scattered even more strongly than blue light, so it is natural to ask why the sky does not look violet. Sunlight contains less violet than blue, human eyes are less sensitive to violet, and some violet light is absorbed in the upper atmosphere. The combined effect makes the sky appear blue to most people."],
+["Why sunsets look red and orange","At sunset, sunlight travels through a longer path in the atmosphere before reaching your eyes. Much of the blue light is scattered out of the direct path. The remaining direct sunlight is richer in longer wavelengths such as red and orange. Dust, smoke and clouds can change the colours further."],
+["Why the sky is not equally blue everywhere","The apparent colour depends on the Sun's position, atmospheric conditions, altitude, pollution and the direction in which you look. Looking near the Sun can make the sky appear paler because more direct light enters your eyes. Looking away from the Sun often reveals a deeper blue."],
+["A simple observation","On a clear day, compare the sky overhead with the sky near the horizon. The horizon often looks paler because light from that direction travels through more atmosphere and may encounter more haze. Never look directly at the Sun to make this observation."],
+["Key idea","The blue sky is not a reflection of the ocean. It is mainly the result of sunlight being scattered by molecules in the atmosphere. The same basic physics helps explain the warm colours of sunrise and sunset."]
+]},
+{cat:"Technology",icon:"🤖",title:"How Does Artificial Intelligence Work?",desc:"A clear introduction to data, machine learning, neural networks and the limits of AI systems.",intro:"Artificial intelligence (AI) is a broad field of computing focused on building systems that perform tasks associated with abilities such as recognizing patterns, understanding language, making predictions and solving problems.",sections:[
+["AI is a field, not a single machine","An AI system is designed for a particular task or group of tasks. A spam filter classifies messages, a navigation system estimates routes, and a language model generates text. These systems can use very different methods. AI does not automatically mean a machine has feelings, awareness or human-like understanding."],
+["The role of data","Many modern AI systems learn patterns from examples. A model might be shown thousands of labelled images to learn which visual patterns are associated with cats or dogs. The examples are data; the model is a mathematical system whose internal parameters are adjusted during training."],
+["Machine learning","Machine learning is a major area of AI. Instead of writing every rule by hand, developers choose a learning method and provide examples. During training, the model makes predictions, compares them with a target or feedback signal, and adjusts its parameters to reduce errors. The process is repeated many times."],
+["Neural networks","Neural networks are mathematical models made of connected computational units, often arranged in layers. Each unit combines inputs, applies a mathematical operation and passes a result onward. The name is inspired loosely by brains, but artificial neural networks are not biological brains."],
+["How language models generate text","A language model is trained on large collections of text to learn statistical patterns in language. Given a prompt, it estimates which token is likely to come next, then continues step by step. This can produce useful explanations and drafts, but fluent wording is not proof that every statement is correct."],
+["Training and testing","A model should be evaluated on examples it did not train on. If it performs well only on its training examples, it may have memorized patterns rather than learned ones that generalize. Researchers also test for reliability, bias, security and performance in real settings."],
+["Limits and responsible use","AI can make mistakes, reflect biases in data, misunderstand context or provide confident-sounding errors. People should verify important claims, protect private information and keep human oversight for consequential decisions. Good AI practice includes clear goals, suitable data, testing and accountability."],
+["Key idea","AI systems detect and use patterns through algorithms and data. Their usefulness depends on the task, the quality of their training and evaluation, and the care people take when applying their outputs."]
+]},
+{cat:"Psychology",icon:"🧠",title:"How Does Human Memory Work?",desc:"Explore encoding, storage, retrieval, forgetting and why practice improves learning.",intro:"Memory is the set of processes that allow the brain to take in information, retain it and use it later. It is not a perfect recording. Memories are reconstructed, influenced by attention and knowledge, and can change over time.",sections:[
+["Three broad stages","A useful model describes memory through encoding, storage and retrieval. Encoding is the process of taking information in and forming a representation. Storage refers to retaining information over time. Retrieval is bringing stored information back into awareness when it is needed."],
+["Attention and encoding","Information is more likely to be remembered when attention is directed toward it. Divided attention makes deep processing harder. Connecting a new idea to something already understood can create more routes for later retrieval. This is one reason explaining a concept in your own words can be useful."],
+["Working memory","Working memory is the limited mental workspace used to hold and manipulate information for a short period. It helps with tasks such as following instructions, mental arithmetic and understanding a sentence. Because its capacity is limited, breaking complex material into manageable chunks can reduce overload."],
+["Long-term memory","Long-term memory can retain information for extended periods. It includes explicit memories, such as facts and events that can be consciously recalled, and forms of learning expressed through skills and habits. Different brain systems contribute to different kinds of memory."],
+["Why we forget","Forgetting can happen because information was never encoded strongly, because retrieval cues are missing, or because similar information interferes. Forgetting does not always mean a memory has vanished; sometimes the right cue or context makes it easier to retrieve."],
+["How practice helps","Retrieval practice means trying to recall information rather than only rereading it. Spaced practice means revisiting material over several sessions instead of concentrating everything into one sitting. Both methods can strengthen learning. Feedback helps correct mistakes before they become established."],
+["Sleep and memory","Sleep supports many aspects of learning and memory. A regular sleep schedule helps attention and makes it easier to learn effectively. Studying for longer is not always better if it comes at the cost of adequate rest."],
+["Key idea","Memory improves when attention is focused, ideas are meaningfully connected, and recall is practised over time. Understanding how memory works can help people choose more effective study methods."]
+]},
+{cat:"History",icon:"🏛️",title:"How Ancient Civilizations Shaped the World",desc:"Discover how early cities, writing, laws, trade and scientific observation influenced later societies.",intro:"Ancient civilizations did not develop in isolation or follow one identical path. Across different regions, people built settlements, organized governments, created systems of writing and developed ways to exchange goods and ideas.",sections:[
+["Why settled communities grew","Agriculture allowed some communities to produce more food in one place. Reliable food supplies supported larger populations and specialized work. Not everyone needed to farm: some people became builders, traders, craftspeople, administrators or religious specialists."],
+["Cities and organization","Cities brought people, resources and institutions together. They required ways to manage water, food storage, construction, security and public decisions. Different civilizations developed different political structures, from city-states to larger kingdoms and empires."],
+["Writing and record keeping","Writing systems helped societies record transactions, laws, stories, taxes and observations. Early writing was often connected to administration and trade. Over time, writing also supported literature, scholarship and the preservation of knowledge across generations."],
+["Law and government","Rules helped communities settle disputes and coordinate shared life. Ancient legal traditions varied widely and did not always treat people equally by modern standards. Studying them helps historians understand authority, social hierarchy and ideas about justice in their own historical settings."],
+["Trade connected distant places","Trade moved more than objects. Along routes across land and sea, people exchanged materials, technologies, artistic styles, languages and religious ideas. Trade networks also spread diseases and could create conflict over valuable resources."],
+["Knowledge and innovation","Ancient societies made important contributions in mathematics, astronomy, engineering, medicine and agriculture. Their achievements grew from observation, practical needs and accumulated learning. Later scholars often built on, translated, challenged or improved earlier work."],
+["Avoiding a single-story view","There were many centres of innovation across Africa, Asia, Europe and the Americas. History becomes distorted when it treats one region as the sole source of progress. Comparing societies helps reveal both shared challenges and distinctive solutions."],
+["Key idea","Ancient civilizations shaped the present through institutions, technologies, ideas and networks. Their history is not simply a list of inventions; it is the story of how people organized life and passed knowledge forward."]
+]},
+{cat:"Business",icon:"📈",title:"How Do Businesses Create Value?",desc:"Learn how businesses identify needs, design offerings, serve customers and manage resources.",intro:"A business creates value when it provides something people consider useful and does so in a way that can be sustained. The central challenge is to understand a real need, offer a suitable solution and manage the resources required to deliver it.",sections:[
+["Start with a need","A business idea should begin with a problem or unmet need, not just a product. A useful first step is to observe what people struggle with, what takes too much time, or what existing options do poorly. Talking to potential customers can test whether the problem matters to them."],
+["The value proposition","A value proposition explains who a product or service helps, what problem it addresses and why the customer might choose it over alternatives. It should be specific. Claims such as 'best quality' are less useful than a clear explanation of the benefit and evidence supporting it."],
+["Customers and markets","A market is a group of potential buyers with related needs. Businesses often divide markets into segments and focus on the people they can serve well. Understanding customer priorities, budgets and alternatives helps a business design a relevant offering."],
+["Costs, revenue and profit","Revenue is the money earned from sales. Costs are the resources used to operate. Profit is what remains after costs are subtracted from revenue. A business can have high sales and still lose money if its costs are too high. Cash flow also matters because bills may be due before customers pay."],
+["Operations and quality","Operations are the activities that turn inputs into products or services. They may include purchasing, production, delivery, customer support and quality checks. Reliable operations help a business deliver what it promises and learn from errors."],
+["Trust and reputation","Customers are more likely to return when a business is honest, dependable and responsive. Clear pricing, realistic claims, safe products and fair treatment are not merely ethical extras; they help build long-term trust."],
+["Learning and adaptation","Markets change. Businesses need to monitor customer feedback, costs, competitors and new technology. Small experiments can test an idea before a large commitment is made. A failed experiment can still provide useful information if the lesson is understood."],
+["Key idea","Sustainable businesses create value for customers while covering their costs and treating people responsibly. A strong idea matters, but execution, trust and continuous learning matter just as much."]
+]},
+{cat:"Space",icon:"🌌",title:"What Happens Inside a Black Hole?",desc:"Understand event horizons, gravity, accretion disks and what scientists can observe.",intro:"A black hole is a region of space where gravity is so strong that, inside a boundary called the event horizon, nothing—not even light—can escape to the outside universe. Black holes are predicted by general relativity and supported by multiple lines of astronomical evidence.",sections:[
+["How a black hole can form","Some black holes form when the core of a massive star collapses after the star has exhausted the fuel that supported it against gravity. Other black holes may grow through mergers and by gathering matter. Supermassive black holes, millions or billions of times the Sun's mass, are found in many galaxy centres."],
+["The event horizon","The event horizon is not a solid surface. It is a boundary in spacetime. Once something crosses it, all future paths lead deeper inward according to classical general relativity. A distant observer receives no signal from inside that boundary."],
+["What can be seen from outside","Black holes themselves do not shine like stars, but their surroundings can. Gas and dust falling toward a black hole can form a hot accretion disk. Friction and magnetic processes can heat this material, causing it to emit radiation that telescopes can detect."],
+["How scientists find them","Astronomers study the motion of stars and gas near an unseen massive object, observe X-rays from hot material, and detect gravitational waves from mergers. Images of a black hole's shadow show light shaped by the strong gravity of the region around the event horizon."],
+["Time and gravity","General relativity predicts that gravity affects the passage of time. To a distant observer, signals from an object approaching an event horizon become increasingly delayed and redshifted. The description depends on the observer and the coordinate system used; it is not a simple view of a person frozen on a surface."],
+["What is at the centre?","Classical general relativity predicts a singularity in the simplest descriptions, where the theory's equations cease to provide a complete physical account. Scientists expect a fuller theory combining gravity and quantum physics will be needed to understand the deepest interior."],
+["Common misconceptions","Black holes do not roam around space sucking in everything. At a sufficiently large distance, their gravity behaves like that of any other object with the same mass. Objects can orbit a black hole just as they can orbit a star, provided their paths are stable."],
+["Key idea","Black holes are studied through their effects on nearby matter, light and spacetime. They are not cosmic vacuum cleaners; they are extreme objects that help scientists test our understanding of gravity."]
+]},
+{cat:"Nature",icon:"🌿",title:"How Do Forests Support Life?",desc:"Explore biodiversity, climate, soil, water cycles and the communities connected to forests.",intro:"Forests are complex ecosystems in which trees, plants, fungi, animals, microorganisms, soil, water and climate interact. They support life far beyond their boundaries by influencing carbon storage, rainfall, soil stability and human livelihoods.",sections:[
+["Homes for biodiversity","A forest contains many habitats: the canopy, understory, forest floor, streams and deadwood. Different species use these spaces for food, shelter and reproduction. The variety of life and interactions within an ecosystem is called biodiversity."],
+["Carbon and climate","Through photosynthesis, plants take in carbon dioxide and use light energy to build sugars. Forests store carbon in trunks, branches, roots and soils. When forests are cleared or burned, some stored carbon can return to the atmosphere, contributing to climate change."],
+["The water cycle","Trees take up water through their roots and release water vapour through their leaves, a process called transpiration. Forests can influence local humidity, runoff and water movement. Their effects vary with climate, species and landscape, so forest restoration needs to be planned for local conditions."],
+["Soil protection","Roots help hold soil in place, while leaf litter and decomposing material add organic matter. Forest cover can reduce erosion and help maintain soil structure. Healthy soil supports plants and many organisms that recycle nutrients."],
+["Relationships between species","Forests are networks of relationships. Pollinators visit flowers, seed dispersers move fruits, predators influence prey populations, and fungi help many plants obtain nutrients. A change affecting one species can sometimes influence many others."],
+["People and forests","Forests provide food, materials, medicines, recreation and cultural value. Many communities depend on forests for livelihoods and have deep knowledge of local ecosystems. Conservation works best when it respects rights, includes local people and considers long-term needs."],
+["Protecting forest ecosystems","Protection can include preventing illegal clearing, restoring degraded areas, reducing damaging fires, connecting fragmented habitats and managing resources sustainably. Planting trees alone is not always enough: the right native species and a healthy ecosystem matter."],
+["Key idea","Forests are living systems that support biodiversity, climate regulation, water and people. Protecting them means caring for the whole ecosystem, not only counting trees."]
+]},
+{cat:"Education",icon:"📚",title:"How to Learn More Effectively",desc:"Use active recall, spaced practice, interleaving and feedback to make study time more useful.",intro:"Effective learning is not simply spending more hours with a book open. It involves choosing methods that make the brain retrieve, connect and apply information. Research in cognitive psychology supports several practical strategies.",sections:[
+["Active recall","Active recall means trying to bring information to mind without looking at the answer. After reading a section, close the book and explain the main idea, write key steps from memory or answer a question. Checking afterward reveals what you know and what needs work."],
+["Spaced practice","Instead of studying a topic once for a long session, revisit it across several days. Spacing gives you repeated opportunities to retrieve information. A simple schedule might review material later the same day, then after a day, several days and a week. Adjust the intervals to the difficulty and exam date."],
+["Interleaving","Interleaving means mixing related problem types or topics rather than practising only one type for a long block. It can make practice feel harder because you must decide which method applies. That decision is part of learning, especially for subjects that involve choosing between formulas or concepts."],
+["Understand before memorizing","Memorization is useful, but it becomes more reliable when connected to meaning. Ask what a concept explains, why a formula has its form, and how one idea relates to another. Worked examples can help beginners understand a method before attempting independent problems."],
+["Use feedback","Practice is most useful when you find out whether your answer is correct and why. Keep a short error log: record the mistake, the correct idea and what clue should help you avoid it next time. Revisit the log during revision."],
+["Manage attention and breaks","Choose a clear task before beginning, reduce avoidable distractions and work in a manageable block. A short break can help restore attention. The ideal block length varies; start with a realistic period and adjust based on focus rather than forcing a rigid schedule."],
+["Sleep and consistency","Sleep supports attention and memory. Regular study sessions are usually easier to sustain than occasional exhausting marathons. If a plan repeatedly fails, make the first step smaller and more specific rather than concluding that you cannot learn."],
+["Key idea","A strong learning routine combines understanding, active recall, spaced practice, feedback and adequate rest. The goal is not to study endlessly; it is to make each session produce evidence of learning."]
+]}
 ];
 
 let selected="All";
+const area=document.getElementById("articles");
+const search=document.getElementById("search");
 
 function render(){
-const q=document.getElementById("search").value.toLowerCase();
-
-const list=articles.filter(a=>
-(selected==="All"||a[0]===selected)&&
-a.join(" ").toLowerCase().includes(q)
-);
-
-const area=document.getElementById("articles");
-area.innerHTML="";
-
-if(!list.length){
-area.innerHTML='<p class="empty">No articles found. Try another search.</p>';
-return;
+ const q=search.value.trim().toLowerCase();
+ const found=articles.filter(a=>(selected==="All"||a.cat===selected)&&
+ (a.cat+" "+a.title+" "+a.desc+" "+a.sections.map(s=>s.join(" ")).join(" ")).toLowerCase().includes(q));
+ area.innerHTML="";
+ if(!found.length){area.innerHTML='<p class="muted">No articles found. Try a different search.</p>';return;}
+ found.forEach(a=>{
+  const card=document.createElement("article");card.className="card";
+  card.innerHTML=`<div class="art">${a.icon}</div><div class="card-body"><div class="tag">${a.cat}</div><h3>${a.title}</h3><p>${a.desc}</p><button class="read">READ ARTICLE →</button></div>`;
+  card.querySelector("button").addEventListener("click",()=>openArticle(a));
+  area.appendChild(card);
+ });
 }
-
-list.forEach(a=>{
-const card=document.createElement("article");
-card.className="card";
-
-const picture=document.createElement("div");
-picture.className="picture";
-picture.textContent=a[1];
-
-const content=document.createElement("div");
-content.className="content";
-
-const tag=document.createElement("div");
-tag.className="tag";
-tag.textContent=a[0];
-
-const h=document.createElement("h3");
-h.textContent=a[2];
-
-const p=document.createElement("p");
-p.textContent=a[3];
-
-content.append(tag,h,p);
-
-if(a[4]){
-const link=document.createElement("a");
-link.className="read-link";
-link.href=a[4];
-link.textContent="READ ARTICLE →";
-content.append(link);
+function openArticle(a){
+ document.getElementById("homeContent").classList.add("hidden");
+ document.getElementById("reader").style.display="block";
+ const body=document.getElementById("articleBody");
+ body.innerHTML=`<div class="article-meta">${a.cat} · NEXORA EXPLAINER</div><h1 class="article-title">${a.title}</h1><p class="article-intro">${a.intro}</p><div class="article-content">${a.sections.map((s,i)=>`<h2>${s[0]}</h2><p>${s[1]}</p>${i===1?'<div class="callout"><strong>Think about it:</strong> Try explaining this idea in your own words. Connecting an explanation to an example is a useful way to check understanding.</div>':''}`).join("")}</div><div class="callout"><strong>Remember:</strong> This is an educational introduction. Explore reliable specialist sources for deeper study.</div>`;
+ window.scrollTo({top:0,behavior:"smooth"});
 }
-
-card.append(picture,content);
-area.append(card);
-});
+function showHome(){
+ document.getElementById("reader").style.display="none";
+ document.getElementById("homeContent").classList.remove("hidden");
+ window.scrollTo({top:0,behavior:"smooth"});
 }
-
 document.getElementById("categories").addEventListener("click",e=>{
-const b=e.target.closest("button[data-cat]");
-if(!b)return;
-
-selected=b.dataset.cat;
-
-document.querySelectorAll(".chip").forEach(x=>{
-x.classList.toggle("active",x===b);
+ const b=e.target.closest("button[data-cat]");if(!b)return;
+ selected=b.dataset.cat;
+ document.querySelectorAll(".chip").forEach(x=>x.classList.toggle("active",x===b));
+ render();
 });
-
-render();
-});
-
-document.getElementById("search").addEventListener("input",render);
-
+search.addEventListener("input",render);
 render();
 </script>
-
 </body>
 </html>
