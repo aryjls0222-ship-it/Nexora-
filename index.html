@@ -1,1 +1,135 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXORA | Knowledge Without Boundaries</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f7fb;color:#172033;font-family:Arial,sans-serif}
+header{background:#111827;color:white;padding:20px 7%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.logo{font-size:27px;font-weight:900;letter-spacing:2px}
+.logo span{color:#a99cff}
+nav{display:flex;gap:18px}
+nav a{color:white;text-decoration:none;font-size:14px}
+.hero{padding:70px 7%;background:linear-gradient(120deg,#171d35,#39316d);color:white}
+.hero small{color:#c2b9ff;letter-spacing:3px}
+.hero h1{font-size:clamp(38px,7vw,65px);max-width:700px;margin:20px 0}
+.hero p{max-width:550px;line-height:1.8;color:#ddd}
+.search{display:flex;gap:10px;max-width:500px;margin-top:25px}
+input{padding:15px;border:0;border-radius:7px;flex:1;min-width:0}
+button{background:#635bdb;color:white;border:0;border-radius:7px;padding:13px 20px;cursor:pointer}
+main{max-width:1100px;margin:auto;padding:40px 6%}
+h2{font-size:27px}
+.categories{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 30px}
+.chip{background:white;color:#333;border:1px solid #ddd;border-radius:25px;padding:10px 15px}
+.chip.active{background:#635bdb;color:white}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+.card{background:white;border:1px solid #e5e7eb;border-radius:12px;overflow:hidden}
+.picture{height:140px;background:#e9e9ff;display:grid;place-items:center;font-size:48px}
+.content{padding:20px}
+.tag{color:#635bdb;font-size:12px;font-weight:bold}
+.card h3{line-height:1.4}
+.card p{color:#718096;font-size:14px;line-height:1.7}
+footer{background:#111827;color:white;text-align:center;padding:35px;margin-top:40px;line-height:2}
+@media(max-width:550px){header{gap:15px}.hero{padding:50px 6%}.search{flex-direction:column}main{padding:30px 5%}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">NEX<span>ORA</span></div>
+<nav>
+<a href="#">Home</a>
+<a href="#discover">Discover</a>
+<a href="#about">About</a>
+</nav>
+</header>
+
+<section class="hero">
+<small>KNOWLEDGE WITHOUT BOUNDARIES</small>
+<h1>Explore beyond what you know.</h1>
+<p>Discover ideas, understand the world and feed your curiosity. Explore science, technology, psychology, history and much more.</p>
+<div class="search">
+<input id="search" placeholder="Search knowledge..." type="search">
+<button onclick="render()">Search</button>
+</div>
+</section>
+
+<main id="discover">
+<h2>Explore Knowledge</h2>
+<div class="categories" id="categories">
+<button class="chip active" data-cat="All">All</button>
+<button class="chip" data-cat="Science">Science</button>
+<button class="chip" data-cat="Technology">Technology</button>
+<button class="chip" data-cat="Psychology">Psychology</button>
+<button class="chip" data-cat="History">History</button>
+<button class="chip" data-cat="Business">Business</button>
+<button class="chip" data-cat="Space">Space</button>
+<button class="chip" data-cat="Nature">Nature</button>
+<button class="chip" data-cat="Education">Education</button>
+</div>
+<div class="grid" id="articles"></div>
+<section id="about">
+<h2>About NEXORA</h2>
+<p>Our mission is to make knowledge accessible, interesting and understandable for curious minds everywhere.</p>
+</section>
+</main>
+
+<footer>
+<strong>NEXORA</strong><br>
+Knowledge Without Boundaries<br>
+Explore. Learn. Understand.<br>
+© 2026 NEXORA
+</footer>
+
+<script>
+const articles=[
+["Science","🔬","Why is the sky blue?","Discover how sunlight and Earth's atmosphere create the blue sky."],
+["Technology","🤖","How does artificial intelligence work?","Explore the basic ideas behind machine learning and AI."],
+["Psychology","🧠","How does human memory work?","Understand how the brain stores and retrieves information."],
+["History","🏛️","How ancient civilizations shaped the world","Explore the legacy of early human societies."],
+["Business","📈","How do businesses create value?","Understand customers, products and markets."],
+["Space","🌌","What happens inside a black hole?","Explore one of the universe's greatest mysteries."],
+["Nature","🌿","How do forests support life?","Discover the importance of ecosystems."],
+["Education","📚","How to learn more effectively","Explore the science of learning."]
+];
+let selected="All";
+function render(){
+const q=document.getElementById("search").value.toLowerCase();
+const list=articles.filter(a=>(selected==="All"||a[0]===selected)&&a.join(" ").toLowerCase().includes(q));
+const area=document.getElementById("articles");
+area.innerHTML="";
+if(!list.length){area.textContent="No articles found.";return;}
+list.forEach(a=>{
+const card=document.createElement("article");
+card.className="card";
+const picture=document.createElement("div");
+picture.className="picture";
+picture.textContent=a[1];
+const content=document.createElement("div");
+content.className="content";
+const tag=document.createElement("div");
+tag.className="tag";
+tag.textContent=a[0];
+const h=document.createElement("h3");
+h.textContent=a[2];
+const p=document.createElement("p");
+p.textContent=a[3];
+content.append(tag,h,p);
+card.append(picture,content);
+area.append(card);
+});
+}
+document.getElementById("categories").addEventListener("click",e=>{
+const b=e.target.closest("button[data-cat]");
+if(!b)return;
+selected=b.dataset.cat;
+document.querySelectorAll(".chip").forEach(x=>x.classList.toggle("active",x===b));
+render();
+});
+document.getElementById("search").addEventListener("input",render);
+render();
+</script>
+</body>
+</html>
