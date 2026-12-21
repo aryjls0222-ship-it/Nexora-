@@ -12,7 +12,7 @@ header{background:var(--navy);color:white;padding:16px max(5%,calc((100% - 1180p
 .logo{font-size:25px;font-weight:900;letter-spacing:2px;cursor:pointer}.logo span{color:#a69eff}
 nav{display:flex;gap:20px;flex-wrap:wrap}nav a{color:#e7eaff;text-decoration:none;font-size:14px}nav a:hover{color:#aaa3ff}
 .hero{background:linear-gradient(130deg,#101a35,#373b7c);color:white;text-align:center;padding:72px 20px 65px}.hero h1{font-size:clamp(34px,6vw,58px);line-height:1.15;margin:0 0 14px}.hero h1 span{color:#aaa3ff}.hero p{color:#d9def3;margin:0 auto 25px;max-width:650px}
-.search{width:min(100%,570px);padding:15px 18px;border:0;border-radius:10px;font-size:16px;outline:3px solid transparent}.search:focus{outline-color:#aaa3ff}
+.search{width:min(100%,650px);padding:15px 18px;border:0;border-radius:10px;font-size:16px;outline:3px solid transparent}.search:focus{outline-color:#aaa3ff}.search-hint{font-size:13px;color:#d9def3;margin:10px auto 0}.result-count{font-size:13px;color:var(--muted)}
 main{max-width:1180px;margin:auto;padding:42px 20px}.section-title{font-size:27px;margin:0 0 18px}
 .categories{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 28px}.chip{border:1px solid var(--line);background:white;color:#34405a;padding:9px 15px;border-radius:25px;cursor:pointer}.chip.active,.chip:hover{background:var(--purple);border-color:var(--purple);color:white}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:20px}.card{background:white;border:1px solid var(--line);border-radius:15px;overflow:hidden;transition:.2s;display:flex;flex-direction:column}.card:hover{transform:translateY(-4px);box-shadow:0 12px 30px #17203312}.art{height:125px;background:linear-gradient(135deg,#e9eaff,#f4f1ff);display:grid;place-items:center;font-size:52px}.card-body{padding:19px;display:flex;flex-direction:column;flex:1}.tag{color:var(--purple);font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase}.card h3{font-size:19px;line-height:1.35;margin:7px 0}.card p{color:var(--muted);font-size:14px;margin:0 0 15px}.read{margin-top:auto;align-self:flex-start;border:0;background:none;padding:0;color:var(--purple);font-weight:800;cursor:pointer;font-size:13px}
@@ -32,7 +32,8 @@ footer{background:var(--navy);color:#d6dcf2;text-align:center;padding:30px 15px;
 <section class="hero" id="home">
  <h1>Knowledge Without <span>Boundaries.</span></h1>
  <p>Explore ideas, question assumptions and understand the world through clear, detailed explanations.</p>
- <input id="search" class="search" type="search" placeholder="Search articles or subjects..." aria-label="Search articles">
+ <input id="search" class="search" type="search" placeholder="Search any topic, concept or question..." aria-label="Search the encyclopedia" autocomplete="off">
+ <p class="search-hint">Search article titles, descriptions and full article text.</p>
 </section>
 <main>
  <section id="homeContent">
@@ -48,10 +49,11 @@ footer{background:var(--navy);color:#d6dcf2;text-align:center;padding:30px 15px;
    <button class="chip" data-cat="Nature">Nature</button>
    <button class="chip" data-cat="Education">Education</button>
   </div>
+  <p id="resultCount" class="muted" aria-live="polite"></p>
   <div class="grid" id="articles"></div>
-  <section class="panel" id="about"><h2>About NEXORA</h2><p class="muted">NEXORA is an independent learning project built around curiosity. It brings together accessible introductions to science, technology, psychology, history, business, space, nature and education. Our aim is to explain ideas clearly, distinguish evidence from speculation, and encourage readers to keep asking questions.</p><p class="muted"><strong>Editorial note:</strong> These articles are educational introductions. For important decisions, check specialist sources and current primary research.</p></section>
+  <section class="panel" id="about"><h2>About NEXORA</h2><p class="muted">NEXORA is an independent general-knowledge encyclopedia built around curiosity. It brings together structured introductions to science, technology, psychology, history, business, space, nature and education. Search across article titles and full article text to explore connected ideas. Our aim is to explain ideas clearly, distinguish evidence from speculation, and encourage readers to keep asking questions.</p><p class="muted"><strong>Editorial note:</strong> These articles are educational introductions. For important decisions, check specialist sources and current primary research.</p></section>
   <section class="panel" id="contact"><h2>Contact</h2><p class="muted">For corrections, suggestions or collaboration enquiries, add your preferred contact email here before publishing: <strong>[Your contact email]</strong>.</p></section>
-  <section class="panel" id="privacy"><h2>Privacy</h2><p class="muted">This starter website does not create visitor accounts, collect payment details or intentionally store personal information. The search box filters article text in your browser. GitHub Pages may process standard technical information as part of hosting. Update this notice if you later add analytics, forms, advertising or other third-party services.</p></section>
+  <section class="panel" id="privacy"><h2>Privacy</h2><p class="muted">This website does not create visitor accounts, collect payment details or intentionally store personal information. Search runs locally in your browser. The search box filters article text in your browser. GitHub Pages may process standard technical information as part of hosting. Update this notice if you later add analytics, forms, advertising or other third-party services.</p></section>
  </section>
  <article id="reader">
   <button class="back" onclick="showHome()">← Back to all articles</button>
@@ -140,6 +142,610 @@ const articles = [
 ["Sleep and consistency","Sleep supports attention and memory. Regular study sessions are usually easier to sustain than occasional exhausting marathons. If a plan repeatedly fails, make the first step smaller and more specific rather than concluding that you cannot learn."],
 ["Key idea","A strong learning routine combines understanding, active recall, spaced practice, feedback and adequate rest. The goal is not to study endlessly; it is to make each session produce evidence of learning."]
 ]}
+,
+[
+  {
+    "cat": "Science",
+    "icon": "⚛️",
+    "title": "What Is Quantum Physics?",
+    "desc": "Explore the rules that describe matter and energy at very small scales.",
+    "intro": "Quantum physics is the branch of physics that describes nature at atomic and subatomic scales. It introduces ideas that differ from everyday intuition, but its predictions are tested with extraordinary precision.",
+    "sections": [
+      [
+        "The quantum scale",
+        "Atoms, electrons and photons do not always behave like tiny versions of familiar objects. At these scales, experiments reveal patterns that classical physics cannot fully explain. Quantum theory provides a mathematical framework for predicting the outcomes of measurements."
+      ],
+      [
+        "Wave-like and particle-like behaviour",
+        "Light and matter can show both wave-like and particle-like properties, depending on how an experiment is arranged. This is called wave-particle duality. It does not mean an electron is literally a tiny ball and a water wave at the same time; it means classical categories are incomplete."
+      ],
+      [
+        "Probability and measurement",
+        "Quantum theory often predicts probabilities rather than a single certain result for an individual measurement. The wavefunction is a mathematical description used to calculate those probabilities. Repeated experiments allow scientists to compare the predictions with observed patterns."
+      ],
+      [
+        "Why it matters",
+        "Quantum physics underpins semiconductors, lasers, atomic clocks, magnetic resonance technologies and much of modern chemistry. Quantum ideas are also being explored for computing and communication, although practical applications have specific limits."
+      ]
+    ]
+  },
+  {
+    "cat": "Science",
+    "icon": "🧬",
+    "title": "How Does DNA Store Information?",
+    "desc": "Understand genes, chromosomes and the molecular code shared by living organisms.",
+    "intro": "DNA is a molecule that stores hereditary information in nearly all living organisms. Its structure allows biological instructions to be copied and used by cells.",
+    "sections": [
+      [
+        "The double helix",
+        "DNA is made from two long strands twisted around one another. Each strand contains a sequence of chemical units called nucleotides. The bases pair in a particular way: adenine with thymine, and cytosine with guanine. This pairing helps DNA be copied."
+      ],
+      [
+        "Genes and chromosomes",
+        "A gene is a region of DNA associated with a functional product, often a protein or functional RNA. DNA is packaged with proteins into chromosomes. Different organisms have different chromosome arrangements and numbers."
+      ],
+      [
+        "From DNA to proteins",
+        "Cells can use information in DNA to make RNA through transcription. In many cases, messenger RNA is then read by ribosomes during translation to assemble a protein from amino acids. Proteins perform structural, chemical and regulatory roles."
+      ],
+      [
+        "Variation and inheritance",
+        "DNA can vary between individuals. Some variants have no noticeable effect, while others influence traits or health. Inheritance, environment and development interact, so most complex traits are not determined by a single gene."
+      ]
+    ]
+  },
+  {
+    "cat": "Science",
+    "icon": "🌡️",
+    "title": "What Is Entropy?",
+    "desc": "A practical introduction to disorder, energy spreading and the second law of thermodynamics.",
+    "intro": "Entropy is a scientific quantity used in thermodynamics and statistical mechanics. It helps describe how energy spreads and why many natural processes have a preferred direction.",
+    "sections": [
+      [
+        "A thermodynamic measure",
+        "Entropy is not simply messiness. In thermodynamics it is a state function, and in statistical mechanics it is related to the number of microscopic arrangements compatible with a macroscopic state. More possible arrangements generally correspond to higher entropy."
+      ],
+      [
+        "The second law",
+        "For an isolated system, total entropy does not decrease in a spontaneous process. Heat flows naturally from warmer objects to cooler surroundings, and gases spread through available space. These processes can be reversed only by producing compensating changes elsewhere."
+      ],
+      [
+        "Energy quality",
+        "Energy is conserved, but its ability to perform useful work can become less available as energy spreads. This is one reason why no real engine converts all heat into useful work. Entropy helps quantify these limitations."
+      ],
+      [
+        "Everyday examples",
+        "Ice melting in a warm room, perfume spreading through air and hot tea cooling are familiar examples. The reverse can occur only with additional conditions or energy input, such as a refrigerator using electrical energy."
+      ]
+    ]
+  },
+  {
+    "cat": "Technology",
+    "icon": "🧠",
+    "title": "What Is Machine Learning?",
+    "desc": "Learn how computers find patterns in data and use them to make predictions.",
+    "intro": "Machine learning is a part of artificial intelligence in which a computer system improves its performance on a task by learning patterns from data rather than relying only on hand-written rules.",
+    "sections": [
+      [
+        "Learning from examples",
+        "A machine-learning model is trained using examples. For instance, a model that identifies photographs of cats is shown many labelled images and adjusts internal parameters to reduce prediction errors. The training examples influence what it learns."
+      ],
+      [
+        "Training and testing",
+        "Data is usually separated into training and evaluation sets. A model that performs well on its training data but poorly on new examples has overfit. Testing on data it has not seen helps estimate how well it may generalize."
+      ],
+      [
+        "Different learning approaches",
+        "Supervised learning uses labelled examples. Unsupervised learning looks for structure in data without given labels. Reinforcement learning studies how an agent can learn actions through feedback from an environment. Each approach suits different problems."
+      ],
+      [
+        "Limits and responsibility",
+        "Models can reproduce biases in their data, make confident mistakes and fail when conditions change. Good systems need careful evaluation, privacy protection, human oversight and clear explanations of what they can and cannot do."
+      ]
+    ]
+  },
+  {
+    "cat": "Technology",
+    "icon": "🌐",
+    "title": "How Does the Internet Work?",
+    "desc": "Follow the journey of information through networks, routers and servers.",
+    "intro": "The internet is a global network of interconnected computer networks. It works because devices follow shared communication rules that allow information to travel across many different systems.",
+    "sections": [
+      [
+        "Packets and routing",
+        "When information is sent, it is divided into packets. Each packet carries addressing information so network equipment can forward it toward its destination. Packets may take different routes and are reassembled by the receiving system."
+      ],
+      [
+        "IP addresses and DNS",
+        "Internet Protocol addresses identify network interfaces for communication. The Domain Name System translates human-friendly names into the addresses computers use. This is why people can type a website name instead of remembering a numerical address."
+      ],
+      [
+        "Servers and clients",
+        "A browser acts as a client when it requests a webpage. A server receives the request and sends back files or data. The page may combine HTML for structure, CSS for appearance and JavaScript for interactive behaviour."
+      ],
+      [
+        "Security and reliability",
+        "Encryption such as HTTPS helps protect information in transit and confirms the identity of the website in many common cases. Networks use multiple routes and systems to keep services working, but outages, congestion and security problems can still occur."
+      ]
+    ]
+  },
+  {
+    "cat": "Technology",
+    "icon": "🔐",
+    "title": "What Is Encryption?",
+    "desc": "Discover how encryption helps protect messages, accounts and online transactions.",
+    "intro": "Encryption transforms readable information into a form that cannot be understood without the appropriate key. It is a foundational tool for protecting digital communication and stored information.",
+    "sections": [
+      [
+        "Plaintext and ciphertext",
+        "Plaintext is the original readable information. An encryption algorithm uses a key to transform it into ciphertext. Decryption uses the appropriate key to recover the original information. Strong systems rely on well-studied algorithms rather than secrecy about the algorithm itself."
+      ],
+      [
+        "Symmetric encryption",
+        "In symmetric encryption, the same secret key is used to encrypt and decrypt data. It is efficient for protecting large amounts of information, but the communicating parties need a safe way to share or establish the key."
+      ],
+      [
+        "Public-key cryptography",
+        "Public-key systems use a mathematically related public key and private key. A public key can be shared, while the private key must remain protected. These systems support secure key exchange and digital signatures."
+      ],
+      [
+        "Good digital habits",
+        "Encryption does not protect against every risk. Weak passwords, phishing, malware and compromised devices can still expose information. Use unique passwords, multi-factor authentication and software updates alongside encrypted connections."
+      ]
+    ]
+  },
+  {
+    "cat": "Psychology",
+    "icon": "🧠",
+    "title": "How Does Human Memory Work?",
+    "desc": "Explore encoding, storage, retrieval and why remembering is not like replaying a recording.",
+    "intro": "Human memory is a collection of processes that allow people to encode information, retain it and retrieve it later. Memory is active and reconstructive, not a perfect recording of experience.",
+    "sections": [
+      [
+        "Encoding information",
+        "Encoding is the process of transforming experience into a form that can be stored. Attention matters: information that is not noticed or meaningfully processed is less likely to be remembered. Connecting new ideas to existing knowledge can support learning."
+      ],
+      [
+        "Working and long-term memory",
+        "Working memory temporarily holds and manipulates a limited amount of information. Long-term memory can retain knowledge, experiences and skills over much longer periods. These systems interact during learning and everyday thinking."
+      ],
+      [
+        "Retrieval and forgetting",
+        "Retrieval brings stored information back into awareness. Forgetting can happen because information was weakly encoded, because similar memories interfere, or because useful retrieval cues are missing. A memory can also change when it is recalled."
+      ],
+      [
+        "Improving learning",
+        "Active recall, spaced practice, meaningful examples and feedback can make learning more durable. Sleep supports memory processes. Re-reading may feel familiar, but trying to explain an idea without looking is a stronger test of what has been learned."
+      ]
+    ]
+  },
+  {
+    "cat": "Psychology",
+    "icon": "🎯",
+    "title": "What Is Cognitive Bias?",
+    "desc": "Understand predictable thinking shortcuts and how they can affect everyday decisions.",
+    "intro": "A cognitive bias is a systematic pattern in thinking that can influence judgment. Biases often arise because the brain uses shortcuts to make decisions with limited time and information.",
+    "sections": [
+      [
+        "Why shortcuts exist",
+        "People cannot carefully analyse every detail of every situation. Mental shortcuts, sometimes called heuristics, help make quick judgments. They are often useful, but can produce errors when the situation is unfamiliar or the available evidence is misleading."
+      ],
+      [
+        "Confirmation bias",
+        "Confirmation bias is the tendency to notice, seek or interpret information in ways that support an existing belief. One way to reduce it is to deliberately ask what evidence would change your mind and to look for credible opposing explanations."
+      ],
+      [
+        "Availability and anchoring",
+        "The availability heuristic gives more weight to examples that come easily to mind. The anchoring effect occurs when an initial number or idea influences later estimates. Awareness can help, but careful comparison and independent estimates are also useful."
+      ],
+      [
+        "Better decisions",
+        "Slow down for important choices, separate evidence from assumptions, compare multiple explanations and seek reliable information. Check whether a vivid story is representative, and be willing to revise a conclusion when better evidence appears."
+      ]
+    ]
+  },
+  {
+    "cat": "Psychology",
+    "icon": "👥",
+    "title": "How Does Social Influence Work?",
+    "desc": "Explore how groups, norms and authority can shape individual behaviour.",
+    "intro": "Social influence refers to the ways that other people affect our thoughts, feelings and actions. It can help communities coordinate, but it can also encourage poor decisions when people stop evaluating evidence independently.",
+    "sections": [
+      [
+        "Social norms",
+        "Norms are shared expectations about how people should behave in a group. They can be explicit, such as classroom rules, or informal, such as waiting in a queue. Norms make behaviour more predictable and can support cooperation."
+      ],
+      [
+        "Conformity",
+        "People may adjust their behaviour to fit a group because they want acceptance or believe the group has better information. Conformity can be helpful in uncertain situations, but agreement is not proof that an idea is correct."
+      ],
+      [
+        "Authority and responsibility",
+        "People may follow instructions from someone they see as an authority. Healthy institutions use accountability, clear rules and ways to question decisions. Respect for expertise should be balanced with evidence and ethical responsibility."
+      ],
+      [
+        "Independent thinking",
+        "Before agreeing with a group, identify the actual evidence, consider alternative views and give yourself time to think. In a group, inviting respectful disagreement can reveal mistakes and improve decisions."
+      ]
+    ]
+  },
+  {
+    "cat": "History",
+    "icon": "🏺",
+    "title": "How Did Writing Change Human History?",
+    "desc": "Trace the development of writing and its impact on government, trade and culture.",
+    "intro": "Writing changed how societies stored and shared information. It allowed records and ideas to travel beyond the limits of individual memory and face-to-face conversation.",
+    "sections": [
+      [
+        "Early record keeping",
+        "Some of the earliest writing systems developed in societies with growing administrative needs. Marks on clay and other materials helped record goods, transactions and obligations. Over time, systems became capable of representing more kinds of language."
+      ],
+      [
+        "States and institutions",
+        "Writing supported taxation, laws, administration and communication across large territories. Officials could preserve instructions and records, although literacy was often limited to particular groups and institutions."
+      ],
+      [
+        "Literature and scholarship",
+        "Written traditions preserved stories, poetry, religious ideas, mathematics and observations of nature. Texts could be copied, translated, debated and revised, allowing knowledge to accumulate across generations."
+      ],
+      [
+        "A wider historical view",
+        "Writing systems emerged in different regions and took diverse forms. Oral traditions remained important even in literate societies. Historians study both written records and archaeological evidence to understand the past."
+      ]
+    ]
+  },
+  {
+    "cat": "History",
+    "icon": "🧭",
+    "title": "What Was the Silk Road?",
+    "desc": "Learn how trade routes connected communities across Asia, Africa and Europe.",
+    "intro": "The Silk Road was not one road but a network of land and sea routes that linked regions across Eurasia and beyond. These routes carried goods, people, technologies and ideas over many centuries.",
+    "sections": [
+      [
+        "A network of routes",
+        "Merchants used different routes depending on geography, political conditions and demand. Oases, ports and market towns became important stopping points. The routes changed over time rather than operating as one fixed highway."
+      ],
+      [
+        "Goods and exchange",
+        "Silk was one famous product, but traders also moved spices, metals, glassware, textiles, horses and many other goods. Trade depended on intermediaries and local markets, so products often passed through many hands."
+      ],
+      [
+        "Ideas and technologies",
+        "Religions, artistic styles, scientific knowledge and technologies travelled with merchants, travellers and scholars. Cultural exchange was not always peaceful; trade routes could also carry disease and become contested during periods of conflict."
+      ],
+      [
+        "Why it matters",
+        "The Silk Road shows that societies were connected long before modern globalisation. It also reminds us that historical exchange was complex, involving cooperation, inequality, adaptation and competition."
+      ]
+    ]
+  },
+  {
+    "cat": "History",
+    "icon": "🏛️",
+    "title": "How Do Archaeologists Study the Past?",
+    "desc": "Discover how material evidence helps reconstruct lives and societies.",
+    "intro": "Archaeology studies past human life through material remains. Buildings, tools, pottery, food remains and landscapes can reveal how people lived, worked, traded and interacted.",
+    "sections": [
+      [
+        "Excavation and context",
+        "Archaeologists record where objects are found and what lies around them. Context is essential: an object separated from its location loses much of its historical meaning. Layers of soil can help establish the sequence of activity at a site."
+      ],
+      [
+        "Dating evidence",
+        "Radiocarbon dating can estimate the age of once-living materials within its useful range. Other methods include studying tree rings, pottery styles, written records and the geological context. Researchers compare methods rather than relying on one result."
+      ],
+      [
+        "Interpreting objects",
+        "A tool may reveal technology, a seed may reveal diet, and a building may reveal social organization. Interpretations are hypotheses tested against multiple kinds of evidence. Archaeologists must distinguish what evidence shows from what remains uncertain."
+      ],
+      [
+        "Ethics and heritage",
+        "Archaeological sites and objects belong to wider cultural histories. Responsible work involves preserving context, respecting descendant communities, documenting findings and avoiding illegal removal or trade of cultural heritage."
+      ]
+    ]
+  },
+  {
+    "cat": "Business",
+    "icon": "📊",
+    "title": "What Is Inflation?",
+    "desc": "Understand why prices rise and how inflation is measured.",
+    "intro": "Inflation is a sustained increase in the general level of prices over time. When inflation occurs, a unit of money generally buys fewer goods and services than before.",
+    "sections": [
+      [
+        "Measuring price changes",
+        "Statistical agencies track the prices of a basket of goods and services to estimate changes in the cost of living. Consumer price indexes are widely used, but the exact basket and method vary by country. A household may experience a different rate depending on its spending."
+      ],
+      [
+        "Possible causes",
+        "Inflation can rise when demand grows faster than the economy can supply goods and services, when production costs increase, or when supply disruptions limit availability. Expectations and currency movements can also influence prices."
+      ],
+      [
+        "Effects on households and businesses",
+        "Unexpected inflation can reduce purchasing power, especially when incomes do not rise at the same pace. Businesses may face changing input costs and uncertainty. Moderate, stable inflation is treated differently from rapid or unpredictable price increases."
+      ],
+      [
+        "Why central banks respond",
+        "Central banks use monetary policy tools to influence financial conditions and help maintain price stability. Policy changes take time to affect the wider economy, and decisions involve trade-offs with employment and growth."
+      ]
+    ]
+  },
+  {
+    "cat": "Business",
+    "icon": "🏦",
+    "title": "How Do Banks Work?",
+    "desc": "Explore deposits, loans, payments and the role of financial institutions.",
+    "intro": "Banks are financial institutions that provide services such as deposits, payments and lending. They connect people and businesses who have funds with those who need financing.",
+    "sections": [
+      [
+        "Deposits and payments",
+        "Customers place money in accounts and use banks to receive income, pay bills and transfer funds. Banks maintain records of these transactions and provide payment services through cards, transfers and other systems."
+      ],
+      [
+        "Lending and interest",
+        "Banks assess borrowers and may provide loans for homes, education, businesses or other needs. Interest is the price paid for borrowing money or the return earned on certain deposits. Rates depend on risk, market conditions and policy settings."
+      ],
+      [
+        "Risk management",
+        "Banks face credit risk, liquidity risk, market risk and operational risk. They manage these through lending standards, capital, liquidity planning, controls and supervision. Regulation aims to make the financial system more stable."
+      ],
+      [
+        "Using banking services wisely",
+        "Compare fees, interest rates and terms before choosing a product. Protect account credentials, use official apps and report suspicious activity promptly. Borrowing should be understood as a long-term obligation, not simply extra spending power."
+      ]
+    ]
+  },
+  {
+    "cat": "Business",
+    "icon": "💹",
+    "title": "What Is a Stock Market?",
+    "desc": "Learn how shares, exchanges and investors fit into the financial system.",
+    "intro": "A stock market is a system where investors can buy and sell shares of companies and certain other securities. It helps companies raise capital and gives investors a way to participate in business ownership.",
+    "sections": [
+      [
+        "What a share represents",
+        "A share represents a unit of ownership in a company. Shareholders may benefit if the company grows and its share price rises, and some companies distribute profits through dividends. Share prices can also fall, and returns are not guaranteed."
+      ],
+      [
+        "Exchanges and orders",
+        "Stock exchanges provide organized systems for matching buyers and sellers under defined rules. Investors place orders through brokers. Prices change as buyers and sellers respond to information, expectations and market conditions."
+      ],
+      [
+        "Risk and diversification",
+        "A single company can face business, financial or competitive problems. Diversification spreads exposure across different investments, though it cannot remove all risk. Investors should understand their goals, time horizon and ability to handle losses."
+      ],
+      [
+        "Learning before acting",
+        "Market prices can be volatile and short-term predictions are difficult. Learning basic concepts, reading reliable disclosures and practising with simulations can build understanding. Investment decisions should not be based only on rumours or social media claims."
+      ]
+    ]
+  },
+  {
+    "cat": "Space",
+    "icon": "🌌",
+    "title": "How Do Stars Form?",
+    "desc": "Follow the journey from interstellar gas clouds to shining stars.",
+    "intro": "Stars form when parts of large clouds of gas and dust collapse under gravity. As material gathers in the centre, pressure and temperature rise until nuclear fusion can begin.",
+    "sections": [
+      [
+        "Molecular clouds",
+        "Stars begin in cold, dense regions of interstellar clouds, which contain mostly hydrogen along with helium and small amounts of heavier elements. Disturbances such as shock waves can help parts of a cloud become dense enough to collapse."
+      ],
+      [
+        "Gravity and the protostar",
+        "As gravity pulls material inward, the central region heats up and forms a protostar. Material may gather through a surrounding disk. Jets and magnetic fields can influence how the young star gains mass."
+      ],
+      [
+        "Nuclear fusion",
+        "When the core becomes hot and dense enough, hydrogen nuclei can fuse into helium. Fusion releases energy that helps balance the inward pull of gravity. The object becomes a stable star when this balance is established."
+      ],
+      [
+        "Different stellar lives",
+        "A star’s mass strongly influences its temperature, brightness and lifetime. Massive stars use their fuel rapidly and have shorter lives, while smaller stars can shine for much longer. Their later evolution also depends on mass and composition."
+      ]
+    ]
+  },
+  {
+    "cat": "Space",
+    "icon": "🪐",
+    "title": "Why Do Planets Have Different Seasons?",
+    "desc": "Understand axial tilt, sunlight and the changing seasons on planets.",
+    "intro": "Seasons occur because a planet’s axis is tilted relative to its orbit. As the planet travels around its star, each hemisphere receives different angles and durations of sunlight during the year.",
+    "sections": [
+      [
+        "Axial tilt",
+        "Earth’s axis is tilted by about 23.5 degrees. When the Northern Hemisphere tilts toward the Sun, it receives more direct sunlight and longer days, producing summer. At the same time, the Southern Hemisphere experiences winter."
+      ],
+      [
+        "Not mainly distance",
+        "Earth’s seasons are not caused by Earth being much closer to or farther from the Sun. In fact, the two hemispheres have opposite seasons at the same time. The angle of sunlight and length of daylight are the key factors."
+      ],
+      [
+        "Seasons elsewhere",
+        "Mars also has seasons because its axis is tilted. Uranus has an extreme axial tilt, producing unusual seasonal patterns. Planets with very small tilts may have less pronounced seasonal changes."
+      ],
+      [
+        "Climate and weather",
+        "Seasons describe predictable annual patterns, while weather changes day to day. Oceans, atmosphere, landforms and orbital characteristics influence local conditions, so seasons do not look identical everywhere on a planet."
+      ]
+    ]
+  },
+  {
+    "cat": "Space",
+    "icon": "🚀",
+    "title": "How Do Rockets Reach Space?",
+    "desc": "Learn about thrust, fuel, staging and escaping Earth’s atmosphere.",
+    "intro": "Rockets move by expelling exhaust in one direction and gaining momentum in the opposite direction. They carry both fuel and an oxidizer, allowing combustion even where there is little or no atmospheric oxygen.",
+    "sections": [
+      [
+        "Newton’s third law and momentum",
+        "A rocket engine pushes exhaust gases backward at high speed. The exhaust carries momentum in one direction, while the rocket gains momentum in the opposite direction. This works in space as well as in the atmosphere."
+      ],
+      [
+        "Why rockets carry oxidizer",
+        "Jet engines take oxygen from the surrounding air, but rockets must operate where air is thin or absent. They therefore carry an oxidizer along with fuel. The engine produces hot, fast-moving gases that leave through a nozzle."
+      ],
+      [
+        "Stages reduce mass",
+        "Many launch vehicles use multiple stages. When a stage has used its propellant, it can be discarded so the remaining rocket does not need to accelerate empty tanks and engines. This improves efficiency."
+      ],
+      [
+        "Orbit is not simply height",
+        "Reaching orbit requires substantial sideways speed, not just travelling upward. A spacecraft in orbit is continually falling toward Earth while moving sideways fast enough to keep missing the ground. This creates continuous free fall around the planet."
+      ]
+    ]
+  },
+  {
+    "cat": "Nature",
+    "icon": "🌳",
+    "title": "How Do Forests Support Life?",
+    "desc": "Explore forests as habitats, carbon stores and regulators of water cycles.",
+    "intro": "Forests are complex ecosystems made up of trees, plants, fungi, animals, microbes, soil and water. They support biodiversity and influence climate and the movement of water through landscapes.",
+    "sections": [
+      [
+        "Habitats and biodiversity",
+        "Different forest layers provide food and shelter for many species. The canopy, understory, forest floor and soil each support different communities. Forest diversity can make ecosystems more resilient to some disturbances."
+      ],
+      [
+        "Carbon and climate",
+        "Trees absorb carbon dioxide during photosynthesis and store carbon in wood, roots and soils. Forests also influence local temperature and rainfall patterns. Deforestation and degradation can release stored carbon and reduce future absorption."
+      ],
+      [
+        "Water and soil",
+        "Forest roots help hold soil in place, while leaf litter protects the ground and contributes organic matter. Forests intercept rainfall and influence infiltration and evaporation. Their effects vary with climate, tree species and land management."
+      ],
+      [
+        "Conservation and restoration",
+        "Protecting existing forests is often essential because mature ecosystems take a long time to develop. Restoration works best when it considers native species, local communities, wildlife connections and long-term care rather than simply planting trees."
+      ]
+    ]
+  },
+  {
+    "cat": "Nature",
+    "icon": "🐝",
+    "title": "Why Are Pollinators Important?",
+    "desc": "Understand how insects, birds and other animals help plants reproduce.",
+    "intro": "Pollination is the transfer of pollen from the male part of a flower to the female part. Many plants depend on animals such as bees, butterflies, birds and bats to move pollen between flowers.",
+    "sections": [
+      [
+        "How pollination works",
+        "When a pollinator visits a flower for nectar or pollen, grains of pollen may attach to its body. If the animal visits another compatible flower, some pollen can reach the receptive surface and allow fertilisation to occur."
+      ],
+      [
+        "Food and ecosystems",
+        "Many crops benefit from animal pollination, including several fruits, nuts and vegetables. Wild plants also depend on pollinators, supporting food webs and ecosystem diversity. Not every crop requires animal pollination, but the service is important globally."
+      ],
+      [
+        "Threats to pollinators",
+        "Habitat loss, pesticide exposure, parasites, disease, invasive species and climate change can affect pollinator populations. Different species face different combinations of pressures, so conservation needs local evidence."
+      ],
+      [
+        "Ways to help",
+        "Native flowering plants, varied flowering seasons, habitat protection and reduced unnecessary pesticide use can support pollinators. Providing nesting places and protecting natural areas can help maintain healthy populations."
+      ]
+    ]
+  },
+  {
+    "cat": "Nature",
+    "icon": "🌊",
+    "title": "How Do Ocean Currents Shape Earth?",
+    "desc": "Discover how winds, temperature, salinity and Earth’s rotation move seawater.",
+    "intro": "Ocean currents are large-scale movements of seawater. They redistribute heat, nutrients and organisms, influencing regional climates and marine ecosystems.",
+    "sections": [
+      [
+        "Surface currents",
+        "Winds drive many surface currents. Earth’s rotation deflects moving water through the Coriolis effect, while continents shape the paths of major ocean gyres. These currents can carry warm or cool water across long distances."
+      ],
+      [
+        "Deep circulation",
+        "Differences in water density help drive deep ocean circulation. Temperature and salinity both affect density, so cold and salty water can sink in some regions. This circulation is sometimes called the global overturning circulation."
+      ],
+      [
+        "Climate connections",
+        "Ocean currents move heat from the tropics toward higher latitudes and influence coastal temperatures and rainfall. Changes in ocean circulation can affect weather patterns, marine life and the distribution of nutrients."
+      ],
+      [
+        "A changing ocean",
+        "Warming, melting ice, changing rainfall and winds can influence ocean circulation. Scientists use observations, satellites, floats and computer models to understand these complex systems and monitor long-term change."
+      ]
+    ]
+  },
+  {
+    "cat": "Education",
+    "icon": "📚",
+    "title": "What Is Critical Thinking?",
+    "desc": "Build the habit of evaluating claims, evidence and reasoning carefully.",
+    "intro": "Critical thinking is the disciplined process of analysing information, evaluating evidence and reaching conclusions that can be explained. It does not mean rejecting everything; it means asking whether a claim is well supported.",
+    "sections": [
+      [
+        "Separate claim and evidence",
+        "A claim is a statement someone wants you to accept. Evidence is the information offered in support. Ask whether the evidence is relevant, reliable and sufficient, and whether other explanations could account for it."
+      ],
+      [
+        "Check sources",
+        "Consider who produced the information, what expertise they have, how recent it is and whether they show their sources. Primary documents and research can be valuable, but they also need context and careful interpretation."
+      ],
+      [
+        "Recognise reasoning errors",
+        "Common errors include false dilemmas, personal attacks and treating correlation as proof of causation. Naming a possible fallacy is not enough; explain exactly why the reasoning does not support the conclusion."
+      ],
+      [
+        "Update your view",
+        "Good reasoning includes intellectual humility. When stronger evidence appears, revise the conclusion. A useful thinker can state what they know, what they do not know and what evidence would help resolve the question."
+      ]
+    ]
+  },
+  {
+    "cat": "Education",
+    "icon": "🧩",
+    "title": "How Does Problem-Solving Work?",
+    "desc": "A repeatable framework for understanding problems and testing solutions.",
+    "intro": "Problem-solving is a process of defining a goal, understanding constraints, generating possible approaches and evaluating results. It is useful in science, mathematics, work and everyday life.",
+    "sections": [
+      [
+        "Define the problem",
+        "Describe the gap between the current situation and the desired outcome. Identify what is known, what is unknown and what constraints matter. A precise problem statement prevents effort being spent on the wrong question."
+      ],
+      [
+        "Break it into parts",
+        "Large problems often become manageable when divided into smaller tasks. Look for relationships between the parts and decide which information is needed first. In technical problems, draw a diagram or write down variables."
+      ],
+      [
+        "Generate and compare options",
+        "Consider more than one approach before choosing. Compare options against criteria such as accuracy, time, cost, safety and available resources. Make assumptions explicit so they can be tested."
+      ],
+      [
+        "Test and learn",
+        "Try the solution on a small scale when possible. Check the result against the original goal, identify unexpected effects and revise the approach. Recording what worked and what did not makes future problem-solving faster."
+      ]
+    ]
+  },
+  {
+    "cat": "Education",
+    "icon": "🗺️",
+    "title": "What Is Scientific Literacy?",
+    "desc": "Learn how to interpret scientific claims and use evidence in everyday life.",
+    "intro": "Scientific literacy is the ability to understand basic scientific ideas and evaluate how scientific knowledge is produced and used. It helps people make informed decisions in a world shaped by science and technology.",
+    "sections": [
+      [
+        "Science as a process",
+        "Science uses observations, measurements, models and tests to investigate the natural world. Researchers build explanations that can be challenged and refined when new evidence appears. Scientific knowledge is reliable because it is tested, not because it is beyond revision."
+      ],
+      [
+        "Correlation and causation",
+        "Two things can change together without one causing the other. A third factor may influence both, or the relationship may be coincidental. Establishing causation requires suitable evidence and careful study design."
+      ],
+      [
+        "Uncertainty and consensus",
+        "Scientific results include uncertainty, and individual studies can be limited. Confidence grows when independent lines of evidence converge and findings are repeatedly tested. A scientific consensus is not simply a vote; it reflects the weight of available evidence."
+      ],
+      [
+        "Using science responsibly",
+        "Look for the quality of evidence, the size and limits of a study, and whether experts agree on the main conclusion. Be cautious with dramatic headlines that go beyond what the research actually shows."
+      ]
+    ]
+  }
+]
+
 ];
 
 let selected="All";
@@ -148,22 +754,31 @@ const search=document.getElementById("search");
 
 function render(){
  const q=search.value.trim().toLowerCase();
- const found=articles.filter(a=>(selected==="All"||a.cat===selected)&&
- (a.cat+" "+a.title+" "+a.desc+" "+a.sections.map(s=>s.join(" ")).join(" ")).toLowerCase().includes(q));
+ const found=articles.filter(a=>{
+  const text=(a.cat+" "+a.title+" "+a.desc+" "+a.intro+" "+a.sections.map(s=>s.join(" ")).join(" ")).toLowerCase();
+  return (selected==="All"||a.cat===selected)&&(!q||text.includes(q));
+ });
  area.innerHTML="";
- if(!found.length){area.innerHTML='<p class="muted">No articles found. Try a different search.</p>';return;}
+ const count=document.getElementById("resultCount");
+ count.textContent=q ? `${found.length} matching article${found.length===1?"":"s"} out of ${articles.length}` : `${articles.length} encyclopedia articles`;
+ if(!found.length){area.innerHTML='<div class="panel"><h3>No matching articles yet</h3><p class="muted">Try a broader keyword, another spelling, or choose All categories.</p></div>';return;}
  found.forEach(a=>{
   const card=document.createElement("article");card.className="card";
-  card.innerHTML=`<div class="art">${a.icon}</div><div class="card-body"><div class="tag">${a.cat}</div><h3>${a.title}</h3><p>${a.desc}</p><button class="read">READ ARTICLE →</button></div>`;
-  card.querySelector("button").addEventListener("click",()=>openArticle(a));
-  area.appendChild(card);
+  const body=document.createElement("div");body.className="card-body";
+  const art=document.createElement("div");art.className="art";art.textContent=a.icon;
+  const tag=document.createElement("div");tag.className="tag";tag.textContent=a.cat;
+  const title=document.createElement("h3");title.textContent=a.title;
+  const desc=document.createElement("p");desc.textContent=a.desc;
+  const button=document.createElement("button");button.className="read";button.textContent="READ ARTICLE →";
+  button.addEventListener("click",()=>openArticle(a));
+  body.append(tag,title,desc,button);card.append(art,body);area.appendChild(card);
  });
 }
 function openArticle(a){
  document.getElementById("homeContent").classList.add("hidden");
  document.getElementById("reader").style.display="block";
  const body=document.getElementById("articleBody");
- body.innerHTML=`<div class="article-meta">${a.cat} · NEXORA EXPLAINER</div><h1 class="article-title">${a.title}</h1><p class="article-intro">${a.intro}</p><div class="article-content">${a.sections.map((s,i)=>`<h2>${s[0]}</h2><p>${s[1]}</p>${i===1?'<div class="callout"><strong>Think about it:</strong> Try explaining this idea in your own words. Connecting an explanation to an example is a useful way to check understanding.</div>':''}`).join("")}</div><div class="callout"><strong>Remember:</strong> This is an educational introduction. Explore reliable specialist sources for deeper study.</div>`;
+ body.innerHTML=`<div class="article-meta">${a.cat} · ENCYCLOPEDIA ENTRY · ${a.sections.length} SECTIONS</div><h1 class="article-title">${a.title}</h1><p class="article-intro">${a.intro}</p><div class="article-content">${a.sections.map((s,i)=>`<h2>${s[0]}</h2><p>${s[1]}</p>${i===1?'<div class="callout"><strong>Think about it:</strong> Try explaining this idea in your own words. Connecting an explanation to an example is a useful way to check understanding.</div>':''}`).join("")}</div><div class="callout"><strong>Remember:</strong> This is an educational introduction. Explore reliable specialist sources for deeper study.</div>`;
  window.scrollTo({top:0,behavior:"smooth"});
 }
 function showHome(){
